@@ -45,8 +45,9 @@ syringe.
   rails. The cradle prints top face down.
 - **Crank.** The crank presses onto the motor D-shaft and carries the pin at a throw of half the
   syringe stroke, less a 1 mm margin at each end: 27.6 mm for the 3 mL. The D-bore is blind, so the
-  crank stops on the tip of the shaft, 1 mm above the plate. An M3 x 6 socket-head screw runs
-  through a lobe behind the hub onto the flat of the shaft, which faces it. The screw threads
+  crank stops on the tip of the shaft, 1 mm above the plate. An M3 x 8 socket-head screw runs
+  through a lobe behind the hub onto the flat of the shaft, which faces it. Its head seats on the
+  back of the lobe, 7.3 mm from the flat, so 8 mm is the shortest stock length that reaches it. The screw threads
   through an M3 square nut dropped into a slot from the top. A hex nut turns in the slot; the
   square nut cannot. The steel-on-steel contact carries the torque and holds the crank down.
 - **Rod.** At least three throws long, and 90 mm at the shortest, from the crank pin to the clip.

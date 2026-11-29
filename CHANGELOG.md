@@ -13,6 +13,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The crank's clamp screw is an M3 x 8 socket head, not M3 x 6 (#38). Its head seats on the back of
+  the lobe, 7.3 mm from the shaft flat, so an M3 x 6 stops short of the flat; the length rule was the
+  one for a grub screw, which sits inside the lobe. The crank now passes the socket-head row and picks
+  the shortest stock length that reaches the flat. An M3 x 8 clamps the crank on the bench. The
+  printed parts are unchanged.
 - The design record gave the N20 plate as 27.3 mm wide, the width of the 5 mL flanges. The cradle
   makes it 27.6 mm wide, as the report says
 
