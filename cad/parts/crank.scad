@@ -18,9 +18,9 @@ include <../lib/struct.scad>;
 // tap: self-tapping hole for the pin screw. throw: shaft axis to pin axis.
 // press: per side, printed bore on the steel shaft. h: underside to the top face the rod lies on.
 // boss: the pin boss [d, h]. bore: blind bore depth, how far the shaft enters the crank.
-// end_d: the pin end, equal to the rod width. set, nut: grub screw and its nut, in a slot from the top.
+// end_d: the pin end, equal to the rod width. set, nut: clamp screw and its nut, in a slot from the top.
 // fit: per side, around them. web: shaft flat to nut. skin: lobe past the nut. floor: under the nut slot.
-// hub_d: hub width. set_lengths: stock set screw lengths; the longest within the lobe is chosen.
+// hub_d: hub width. set_lengths: stock clamp screw lengths; the longest within the lobe is chosen.
 function crank_spec(
     motor,
     tap,
@@ -48,7 +48,7 @@ function crank_spec(
         slot = [flat_y + web, flat_y + web + get(nut, "m") + 2 * fit],
         back = slot[1] + skin,
         set_l = max([for (l = set_lengths) if (l <= back - flat_y) l])
-    ) assert(set_z + get(set, "d") / 2 <= bore + 1, "the grub screw sits above the shaft's tip")
+    ) assert(set_z + get(set, "d") / 2 <= bore + 1, "the clamp screw sits above the shaft's tip")
     assert(get(nut, "e") + 2 * fit + 2 * 1.5 <= hub_d, "the hub is too narrow round the nut's slot")
     [
         ["name", "crank"],
@@ -67,7 +67,7 @@ function crank_spec(
         ["set_z", set_z],
         ["slot", slot],
         ["back", back],
-        // grub screw length, with its tip on the flat and its end inside the lobe
+        // clamp screw length: the longest from the flat that ends inside the lobe
         ["set_l", set_l],
     ];
 
@@ -87,7 +87,7 @@ module crank(s) {
     boss = get(s, "boss");
     difference() {
         union() {
-            // the arm, and the lobe behind the hub that holds the grub screw
+            // the arm, and the lobe behind the hub that holds the clamp screw
             linear_extrude(h) hull() {
                     translate([-get(s, "back") + get(s, "hub_d") / 2, 0]) circle(d=get(s, "hub_d"));
                     translate([throw, 0]) circle(d=get(s, "end_d"));
@@ -95,7 +95,7 @@ module crank(s) {
             translate([throw, 0, h - 1]) cylinder(d=boss[0], h=boss[1] + 1);
         }
         // D only as far as the flat on the shaft extends (on a GA25 it stops short of the bushing); round below.
-        // The flat faces -x, towards the grub screw.
+        // The flat faces -x, towards the clamp screw.
         m = get(s, "motor");
         bore = get(s, "bore");
         if (has(m, "flat_l") && get(m, "flat_l") < bore) {
@@ -106,7 +106,7 @@ module crank(s) {
         else
             translate([0, 0, -1]) linear_extrude(bore + 1) rotate(90) d_shaft(m, get(s, "press"));
         translate([throw, 0, -1]) cylinder(d=get(s, "tap"), h=h + boss[1] + 2);
-        // the grub screw hole back along -x through the lobe, and the nut slot across it, open at the top
+        // the clamp screw hole back along -x through the lobe, and the nut slot across it, open at the top
         fit = get(s, "fit");
         nut = get(s, "nut");
         slot = get(s, "slot");
