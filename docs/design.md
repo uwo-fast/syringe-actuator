@@ -23,10 +23,11 @@ syringe axis, so the crank, the rod and the plunger all move in one horizontal p
 figure applies to one syringe, it is for the 3 mL. `part="report"` gives the figures for any
 syringe.
 
-- **Frame.** A 5 mm plate as wide as the widest barrel flanges in its body group (27.3 mm for the
-  N20 syringes, set by the 5 mL). The flanges drop into a slot at one end, and the slot walls take
-  both the push and the pull. The barrel snaps into a ring 15 mm in front of the flange block,
-  past two arms 1.6 mm thick. The arms are free from 45 deg below the axis, so they bend over a long
+- **Frame.** A 5 mm plate as wide as the widest barrel flanges in its body group, or as the cradle
+  needs, whichever is wider. For the N20 syringes the cradle sets it at 27.6 mm; the 5 mL flanges
+  need 27.3 mm. The flanges drop into a slot at one end, and the slot walls take both the push and
+  the pull. The barrel snaps into a ring 15 mm in front of the flange block, past two arms 1.6 mm
+  thick. The arms are free from 45 deg below the axis, so they bend over a long
   arc. The opening is `ring_grip` (0.5 mm) per side narrower than the barrel, with a 45 deg lead-in
   at each tip. Two rails, 10 mm tall, run from the back wall of the slot on either side of the clip
   travel. The motor hangs under the other end of the plate, with its gearbox 2 mm up into a pocket.

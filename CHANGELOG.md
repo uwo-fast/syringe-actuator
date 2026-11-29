@@ -11,6 +11,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The Zenodo concept DOI, 10.5281/zenodo.24634367, in `CITATION.cff` and as a README badge
 
+### Fixed
+
+- The design record gave the N20 plate as 27.3 mm wide, the width of the 5 mL flanges. The cradle
+  makes it 27.6 mm wide, as the report says
+
 ## [0.1.3] - 2026-11-28
 
 ### Changed
