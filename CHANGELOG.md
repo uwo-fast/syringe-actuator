@@ -106,4 +106,5 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The snap ring arms broke in PLA. They are now thinner and free over a longer arc, with a fixed
   grip and a lead-in
 - The printed D-bore of the crank wore round on the shaft. A grub screw onto the flat now holds it
-- The 1 mL clip and the taper of the 5 mL body, which did not print as one solid and within 45°
+- The 1 mL clip did not export as one solid, and the taper of the 5 mL body leaned past 45° as it
+  printed
