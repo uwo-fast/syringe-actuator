@@ -55,7 +55,7 @@ run, and documents the mechanism, the part dimensions and their sources, and the
    | Motor screws | GA25 | 2 x M3 x 4 button head (ISO 7380) |
    | Pin screws | all | 2 x M3 x 10 socket head, with 2 x M3 washers |
    | Cap screws | all | 2 x M3 x 10 |
-   | Crank | all | 1 x M3 x 6 socket head and 1 x M3 square nut |
+   | Crank | all | 1 x M3 x 8 socket head and 1 x M3 square nut |
    | Cradle | all | 2 x M3 x 8 socket head; if the motor can move in it, 2 x M3 x 6 set screw, cup point, and 2 x M3 square nut |
    | Front plate (optional) | all | 4 x M3 x 10 socket head and 4 x M3 square nuts |
    | Threadlocker | all | blue (medium strength), on every motor and cradle screw |

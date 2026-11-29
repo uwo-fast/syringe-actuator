@@ -206,7 +206,7 @@ function layout(
         axis_z = is_undef(fixed) ? axis_height(plate_t, float, clip) : fixed[0],
         hub_z = plate_t + gap,
         bore = pocket + get(motor, "shaft_l") - hub_z,
-        crank = crank_spec(motor, tap, press, throw, axis_z - hub_z, boss, bore, rod_w, m3_set, m3_nut, fit),
+        crank = crank_spec(motor, tap, press, throw, axis_z - hub_z, boss, bore, rod_w, m3_shcs, m3_nut, fit),
         rod = rod_spec(rod_bore, rod_l, rod_t, rod_w),
         crank_x = button_in + get(clip, "pin_x") + rod_l + throw,
         rails = [button_in + 2 * throw + get(clip, "sled_end") + 1, get(clip, "half_w") + slide, axis_z - sled[1]],

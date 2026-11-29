@@ -20,7 +20,8 @@ include <../lib/struct.scad>;
 // boss: the pin boss [d, h]. bore: blind bore depth, how far the shaft enters the crank.
 // end_d: the pin end, equal to the rod width. set, nut: clamp screw and its nut, in a slot from the top.
 // fit: per side, around them. web: shaft flat to nut. skin: lobe past the nut. floor: under the nut slot.
-// hub_d: hub width. set_lengths: stock clamp screw lengths; the longest within the lobe is chosen.
+// hub_d: hub width. set_lengths: stock clamp screw lengths. The screw's head seats on the back of the
+// lobe, so the shortest that reaches the shaft flat from there is chosen.
 function crank_spec(
     motor,
     tap,
@@ -47,7 +48,7 @@ function crank_spec(
         // the nut slot, and the end of the lobe, measured back from the shaft axis
         slot = [flat_y + web, flat_y + web + get(nut, "m") + 2 * fit],
         back = slot[1] + skin,
-        set_l = max([for (l = set_lengths) if (l <= back - flat_y) l])
+        set_l = min([for (l = set_lengths) if (l >= back - flat_y) l])
     ) assert(set_z + get(set, "d") / 2 <= bore + 1, "the clamp screw sits above the shaft's tip")
     assert(get(nut, "e") + 2 * fit + 2 * 1.5 <= hub_d, "the hub is too narrow round the nut's slot")
     [
@@ -67,7 +68,7 @@ function crank_spec(
         ["set_z", set_z],
         ["slot", slot],
         ["back", back],
-        // clamp screw length: the longest from the flat that ends inside the lobe
+        // clamp screw length: the shortest that reaches the flat from the back of the lobe
         ["set_l", set_l],
     ];
 
