@@ -13,6 +13,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `cad/main.scad` no longer computes the layout at file scope; `draw()` takes it. A project that
+  `use`s the file re-runs every top-level assignment on each call into it, so the layout cost about
+  0.4 s a call: 20 calls to `front_x()` took 8.5 s and now take 0.05 s. The tools under `tools/qa/`
+  compute their own layout. The printed parts are unchanged.
 - The crank's clamp screw is an M3 x 8 socket head, not M3 x 6 (#38). Its head seats on the back of
   the lobe, 7.3 mm from the shaft flat, so an M3 x 6 stops short of the flat; the length rule was the
   one for a grub screw, which sits inside the lobe. The crank now passes the socket-head row and picks

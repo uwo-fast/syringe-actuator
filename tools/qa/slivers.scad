@@ -3,6 +3,8 @@
 // by e removes. Run with -D 'part="report"' so main draws nothing itself.
 include <../../cad/main.scad>;
 
+L = actuator(syringe, motor);
+
 xc = 0;
 what = "material";
 e = 0.25;
