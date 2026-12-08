@@ -51,42 +51,44 @@ ring_grip = 0.5; // per side: how much narrower the snap ring opening is than th
 /* [Hidden] */
 $fn = 48;
 
-L = actuator(syringe, motor);
+// The layout is computed inside draw(), not at file scope. A project that `use`s this file re-runs
+// every top-level assignment on each call into it, and the layout costs about 0.4 s.
+draw(actuator(syringe, motor));
 
 // The assembly with or without the body, or each printed part in its print orientation; sectioned if requested.
-section(section, section_at) {
-    if (part == "assembly" || part == "housed")
-        assembly(L, angle + 360 * $t, bought=show_bought, body=part == "housed");
-    else if (part == "frame")
-        frame(get(L, "frame"));
-    else if (part == "crank")
-        crank(get(L, "crank"));
-    else if (part == "rod")
-        rod(get(L, "rod"));
-    else if (part == "clip")
-        translate([0, 0, get(get(L, "clip"), "half_w")]) clip(get(L, "clip"));
-    else if (part == "body")
-        let (b = get(L, "body")) rotate([0, -90, 0]) translate([-get(b, "x")[0] + get(b, "end_t"), 0, 0]) body(b);
-    else if (part == "lid")
-        let (b = get(L, "body")) translate([-get(b, "x")[1], 0, get(b, "T") + get(b, "wall") + get(b, "lid")[0]])
-            rotate([180, 0, 0]) lid(b);
-    else if (part == "cap")
-        let (b = get(L, "body")) rotate([0, 90, 0]) translate([-get(b, "x")[1] - get(b, "end_t"), 0, 0]) cap(b);
-    // the front end of the frame only, the snap ring on a stub of plate: a quick print to test the snap on a syringe
-    else if (part == "ring_test")
-        let (f = get(L, "frame")) intersection() {
-            frame(f);
-            translate([get(f, "ring_x") - 1, -100, -1]) cube([get(f, "ring")[1] + 6, 200, 200]);
-        }
-    else if (part == "front_plate")
-        front_plate(get(L, "body"), get(get(L, "syringe"), "barrel_od"));
-    else if (part == "cradle")
-        rotate([180, 0, 0]) cradle(get(L, "cradle"));
-    else if (part == "report")
-        report(L);
-    else
-        assert(false, str("no part '", part, "'"));
-}
+module draw(L) section(section, section_at) {
+        if (part == "assembly" || part == "housed")
+            assembly(L, angle + 360 * $t, bought=show_bought, body=part == "housed");
+        else if (part == "frame")
+            frame(get(L, "frame"));
+        else if (part == "crank")
+            crank(get(L, "crank"));
+        else if (part == "rod")
+            rod(get(L, "rod"));
+        else if (part == "clip")
+            translate([0, 0, get(get(L, "clip"), "half_w")]) clip(get(L, "clip"));
+        else if (part == "body")
+            let (b = get(L, "body")) rotate([0, -90, 0]) translate([-get(b, "x")[0] + get(b, "end_t"), 0, 0]) body(b);
+        else if (part == "lid")
+            let (b = get(L, "body")) translate([-get(b, "x")[1], 0, get(b, "T") + get(b, "wall") + get(b, "lid")[0]])
+                rotate([180, 0, 0]) lid(b);
+        else if (part == "cap")
+            let (b = get(L, "body")) rotate([0, 90, 0]) translate([-get(b, "x")[1] - get(b, "end_t"), 0, 0]) cap(b);
+        // the front end of the frame only, the snap ring on a stub of plate: a quick print to test the snap on a syringe
+        else if (part == "ring_test")
+            let (f = get(L, "frame")) intersection() {
+                frame(f);
+                translate([get(f, "ring_x") - 1, -100, -1]) cube([get(f, "ring")[1] + 6, 200, 200]);
+            }
+        else if (part == "front_plate")
+            front_plate(get(L, "body"), get(get(L, "syringe"), "barrel_od"));
+        else if (part == "cradle")
+            rotate([180, 0, 0]) cradle(get(L, "cradle"));
+        else if (part == "report")
+            report(L);
+        else
+            assert(false, str("no part '", part, "'"));
+    }
 
 // ---- Layout
 

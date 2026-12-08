@@ -2,6 +2,8 @@
 // remaining intersection is a collision. Run with -D 'part="report"' so main draws nothing of its own.
 include <../../cad/main.scad>;
 
+L = actuator(syringe, motor);
+
 a = 0;
 other = "crank";
 $fn = 24;

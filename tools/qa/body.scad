@@ -3,6 +3,8 @@
 // so main draws nothing of its own.
 include <../../cad/main.scad>;
 
+L = actuator(syringe, motor);
+
 B = get(L, "body");
 echo(
     str(
