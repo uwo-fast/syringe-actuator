@@ -9,8 +9,8 @@ authors:
   - family-names: "Brooks"
     given-names: "Cameron K."
     # orcid: "https://orcid.org/0000-0000-0000-0000"
-version: "0.1.3"
-date-released: "2026-11-28"
+version: "0.1.4"
+date-released: "2026-12-08"
 # The concept DOI, which resolves to the newest archived release. Each release also gets its own
 # version DOI on Zenodo.
 doi: "10.5281/zenodo.24634367"
